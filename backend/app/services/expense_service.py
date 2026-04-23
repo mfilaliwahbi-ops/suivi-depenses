@@ -1,9 +1,10 @@
 import uuid
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Optional
+from dateutil.relativedelta import relativedelta
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_
+from sqlalchemy import select, func
 from sqlalchemy.orm import selectinload
 from fastapi import HTTPException
 from app.models.expense import Expense
@@ -42,14 +43,12 @@ async def create_expense(db: AsyncSession, user: User, data: ExpenseCreate) -> t
     rule_id = None
 
     if data.is_recurring and data.frequency:
-        from datetime import datetime, timezone
-        from dateutil.relativedelta import relativedelta
-
         now = datetime.now(timezone.utc)
+        base = datetime(now.year, now.month, data.expense_date.day, tzinfo=timezone.utc)
         if data.frequency == Frequency.MONTHLY:
-            next_run = now.replace(day=data.expense_date.day) + relativedelta(months=1)
+            next_run = base + relativedelta(months=1)
         else:
-            next_run = now.replace(day=data.expense_date.day) + relativedelta(years=1)
+            next_run = base + relativedelta(years=1)
 
         rule = RecurringRule(
             id=uuid.uuid4(),

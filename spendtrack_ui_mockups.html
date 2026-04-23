@@ -1,0 +1,1296 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --ink-2: #4a4a45;
+    --ink-3: #8a8a82;
+    --ink-4: #c8c8c0;
+    --cream: #f7f5f0;
+    --cream-2: #efece5;
+    --cream-3: #e8e4da;
+    --sage: #4a7c59;
+    --sage-light: #eef3eb;
+    --sage-mid: #c8ddc0;
+    --rose: #c25c4a;
+    --rose-light: #f8eeec;
+    --amber: #b07030;
+    --amber-light: #f5eedf;
+    --blue: #3a5f8a;
+    --blue-light: #e8eef5;
+    --border: #dddad2;
+    --font-serif: 'DM Serif Display', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --r: 10px;
+    --r-sm: 6px;
+  }
+
+  body { font-family: var(--font-sans); background: #e8e4da; }
+
+  .screens-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 32px 0 48px;
+  }
+
+  .screen-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  .screen {
+    background: var(--cream);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-family: var(--font-sans);
+  }
+
+  /* TOP NAV */
+  .topnav {
+    background: var(--ink);
+    padding: 0 28px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .topnav-brand {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  .topnav-nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .topnav-nav a {
+    font-size: 13px;
+    color: var(--ink-3);
+    padding: 6px 14px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+    text-decoration: none;
+  }
+  .topnav-nav a:hover { color: var(--cream); background: rgba(255,255,255,0.08); }
+  .topnav-nav a.active { color: var(--cream); background: rgba(255,255,255,0.12); }
+  .topnav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; color: #fff;
+  }
+  .notif-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: var(--ink-3);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 560px;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--cream-2);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sidebar-section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    padding: 12px 10px 6px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.12s;
+    font-weight: 400;
+  }
+  .sidebar-item:hover { background: var(--cream-3); color: var(--ink); }
+  .sidebar-item.active { background: var(--ink); color: var(--cream); }
+  .sidebar-icon { font-size: 14px; opacity: 0.7; }
+  .sidebar-badge {
+    margin-left: auto;
+    background: var(--rose-light);
+    color: var(--rose);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  .sidebar-item.active .sidebar-badge {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* CONTENT */
+  .content {
+    padding: 28px 32px;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 9px 18px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 18px 20px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .stat-change {
+    font-size: 12px;
+    margin-top: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .stat-change.up { color: var(--rose); }
+  .stat-change.down { color: var(--sage); }
+  .stat-highlight { border-color: var(--sage-mid); background: var(--sage-light); }
+  .stat-highlight .stat-value { color: var(--sage); }
+
+  /* CHART AREA */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+  }
+
+  /* BAR CHART */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 120px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: opacity 0.2s;
+  }
+  .bar.current { background: var(--ink); }
+  .bar.prev { background: var(--cream-3); border: 1px solid var(--border); }
+  .bar-label { font-size: 10px; color: var(--ink-3); text-align: center; }
+
+  /* DONUT CHART */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; }
+  .donut-legend { width: 100%; margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+  .legend-name { color: var(--ink-2); display: flex; align-items: center; flex: 1; }
+  .legend-pct { color: var(--ink-3); font-weight: 400; }
+  .legend-amount { color: var(--ink); font-weight: 500; font-size: 12px; }
+
+  /* RECENT TRANSACTIONS */
+  .tx-list { display: flex; flex-direction: column; gap: 1px; }
+  .tx-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tx-item:last-child { border-bottom: none; }
+  .tx-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .tx-info { flex: 1; }
+  .tx-name { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+  .tx-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .tx-amount { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .tx-amount.neg { color: var(--rose); }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+  .tag-transport { background: var(--blue-light); color: var(--blue); }
+  .tag-repas { background: var(--amber-light); color: var(--amber); }
+  .tag-logiciel { background: var(--sage-light); color: var(--sage); }
+  .tag-bureau { background: var(--cream-3); color: var(--ink-2); }
+  .tag-other { background: var(--rose-light); color: var(--rose); }
+
+  /* BUDGET BARS */
+  .budget-list { display: flex; flex-direction: column; gap: 14px; }
+  .budget-item {}
+  .budget-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .budget-name { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .budget-amounts { font-size: 12px; color: var(--ink-3); }
+  .budget-track {
+    height: 6px;
+    background: var(--cream-3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .budget-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .budget-fill.safe { background: var(--sage); }
+  .budget-fill.warn { background: var(--amber); }
+  .budget-fill.over { background: var(--rose); }
+
+  /* FORM SCREEN */
+  .form-container {
+    max-width: 560px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .form-input {
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(74,124,89,0.1); }
+  .form-input.large { font-size: 22px; font-family: var(--font-serif); padding: 14px; }
+  .form-select {
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    outline: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a82' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+  }
+  .toggle-wrap { display: flex; align-items: center; gap: 10px; }
+  .toggle {
+    width: 38px; height: 22px;
+    background: var(--sage);
+    border-radius: 11px;
+    position: relative;
+    cursor: pointer;
+  }
+  .toggle::after {
+    content: '';
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; left: 18px;
+    transition: left 0.2s;
+  }
+  .toggle.off { background: var(--cream-3); }
+  .toggle.off::after { left: 2px; }
+  .toggle-label { font-size: 13px; color: var(--ink-2); }
+  .cat-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--ink-2);
+    background: var(--cream-2);
+  }
+  .cat-chip.selected {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    color: var(--sage);
+  }
+
+  /* HISTORY TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 0 12px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(200,200,192,0.4);
+    color: var(--ink-2);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(0,0,0,0.012); }
+  .filter-bar {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-input {
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    outline: none;
+    flex: 1;
+    min-width: 160px;
+  }
+  .filter-pill {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--cream-2);
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .filter-pill.active { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 32px;
+    text-align: center;
+  }
+  .empty-illustration {
+    width: 120px; height: 120px;
+    background: var(--cream-2);
+    border: 2px dashed var(--cream-3);
+    border-radius: 60px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    margin-bottom: 24px;
+  }
+  .empty-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .empty-body {
+    font-size: 14px;
+    color: var(--ink-3);
+    max-width: 340px;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .empty-steps {
+    display: flex; gap: 20px; margin-bottom: 32px;
+  }
+  .empty-step {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--ink-3); max-width: 110px; text-align: center;
+  }
+  .empty-step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--cream-3);
+    color: var(--ink-2);
+    font-weight: 500; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .divider-arrow { display: flex; align-items: center; color: var(--ink-4); font-size: 18px; padding-top: 4px; }
+
+  /* CATEGORIES SCREEN */
+  .cat-list { display: flex; flex-direction: column; gap: 10px; }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 18px;
+  }
+  .cat-swatch {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .cat-info { flex: 1; }
+  .cat-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .cat-count { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cat-budget-pill {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .cat-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--ink-3);
+  }
+
+  /* RECURRING */
+  .recur-card {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .recur-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .recur-info { flex: 1; }
+  .recur-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .recur-detail { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .recur-amount { text-align: right; }
+  .recur-price { font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+  .recur-freq { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block; margin-right: 5px;
+  }
+</style>
+
+<div class="screens-wrapper">
+
+  <!-- SCREEN 1: DASHBOARD (POPULATED) -->
+  <div>
+    <div class="screen-label">01 — Tableau de bord</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a class="active">Tableau de bord</a>
+          <a>Dépenses</a>
+          <a>Catégories</a>
+          <a>Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">SC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Mes dépenses <span class="sidebar-badge">47</span></div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Abonnements <span class="sidebar-badge">6</span></div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Paramètres</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Bonjour, Sara ✦</div>
+              <div class="page-subtitle">Avril 2026 · Semaine 17 sur 52</div>
+            </div>
+            <button class="btn-primary">+ Nouvelle dépense</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card stat-highlight">
+              <div class="stat-label">Dépenses du mois</div>
+              <div class="stat-value">3 284 €</div>
+              <div class="stat-change up">↑ +12% vs mars</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Budget restant</div>
+              <div class="stat-value">1 216 €</div>
+              <div class="stat-change down">↓ 27% du budget</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Transactions</div>
+              <div class="stat-value">47</div>
+              <div class="stat-change" style="color:var(--ink-3)">ce mois-ci</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Abonnements actifs</div>
+              <div class="stat-value">840 €</div>
+              <div class="stat-change" style="color:var(--ink-3)">/ mois · 6 actifs</div>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-title">Évolution mensuelle (12 mois)</div>
+              <div class="bar-chart">
+                <div class="bar-col"><div class="bar prev" style="height:42px"></div><div class="bar-label">Mai</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:58px"></div><div class="bar-label">Jun</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:35px"></div><div class="bar-label">Jul</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:70px"></div><div class="bar-label">Aoû</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:52px"></div><div class="bar-label">Sep</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:65px"></div><div class="bar-label">Oct</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:48px"></div><div class="bar-label">Nov</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:80px"></div><div class="bar-label">Déc</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:44px"></div><div class="bar-label">Jan</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:60px"></div><div class="bar-label">Fév</div></div>
+                <div class="bar-col"><div class="bar prev" style="height:56px"></div><div class="bar-label">Mar</div></div>
+                <div class="bar-col"><div class="bar current" style="height:75px"></div><div class="bar-label" style="color:var(--ink);font-weight:500">Avr</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Répartition par catégorie</div>
+              <div class="donut-wrap">
+                <svg width="130" height="130" viewBox="0 0 42 42">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#efece5" stroke-width="7"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#4a7c59" stroke-width="7" stroke-dasharray="38 62" stroke-dashoffset="25" transform="rotate(-90 21 21)"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#b07030" stroke-width="7" stroke-dasharray="24 76" stroke-dashoffset="-13" transform="rotate(-90 21 21)"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#3a5f8a" stroke-width="7" stroke-dasharray="20 80" stroke-dashoffset="-37" transform="rotate(-90 21 21)"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#c25c4a" stroke-width="7" stroke-dasharray="11 89" stroke-dashoffset="-57" transform="rotate(-90 21 21)"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#c8c8c0" stroke-width="7" stroke-dasharray="7 93" stroke-dashoffset="-68" transform="rotate(-90 21 21)"/>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-name"><div class="legend-dot" style="background:#4a7c59"></div>Logiciels</div><div class="legend-pct" style="margin-right:8px">38%</div><div class="legend-amount">1 248 €</div></div>
+                  <div class="legend-item"><div class="legend-name"><div class="legend-dot" style="background:#b07030"></div>Repas</div><div class="legend-pct" style="margin-right:8px">24%</div><div class="legend-amount">788 €</div></div>
+                  <div class="legend-item"><div class="legend-name"><div class="legend-dot" style="background:#3a5f8a"></div>Transport</div><div class="legend-pct" style="margin-right:8px">20%</div><div class="legend-amount">657 €</div></div>
+                  <div class="legend-item"><div class="legend-name"><div class="legend-dot" style="background:#c25c4a"></div>Bureau</div><div class="legend-pct" style="margin-right:8px">11%</div><div class="legend-amount">361 €</div></div>
+                  <div class="legend-item"><div class="legend-name"><div class="legend-dot" style="background:#c8c8c0"></div>Autre</div><div class="legend-pct" style="margin-right:8px">7%</div><div class="legend-amount">230 €</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- BUDGETS + RECENT SIDE BY SIDE -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="card">
+              <div class="card-title">Budgets du mois</div>
+              <div class="budget-list">
+                <div class="budget-item">
+                  <div class="budget-header"><span class="budget-name">Logiciels</span><span class="budget-amounts">1 248 € / 1 500 €</span></div>
+                  <div class="budget-track"><div class="budget-fill safe" style="width:83%"></div></div>
+                </div>
+                <div class="budget-item">
+                  <div class="budget-header"><span class="budget-name">Repas</span><span class="budget-amounts">788 € / 800 €</span></div>
+                  <div class="budget-track"><div class="budget-fill warn" style="width:98%"></div></div>
+                </div>
+                <div class="budget-item">
+                  <div class="budget-header"><span class="budget-name">Transport</span><span class="budget-amounts">657 € / 500 €</span></div>
+                  <div class="budget-track"><div class="budget-fill over" style="width:100%"></div></div>
+                </div>
+                <div class="budget-item">
+                  <div class="budget-header"><span class="budget-name">Bureau</span><span class="budget-amounts">361 € / 600 €</span></div>
+                  <div class="budget-track"><div class="budget-fill safe" style="width:60%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Dernières transactions</div>
+              <div class="tx-list">
+                <div class="tx-item">
+                  <div class="tx-icon" style="background:var(--sage-light)">✈</div>
+                  <div class="tx-info"><div class="tx-name">Air France — CDG/LYO</div><div class="tx-meta">23 avr · <span class="tag tag-transport">Transport</span></div></div>
+                  <div class="tx-amount neg">−187 €</div>
+                </div>
+                <div class="tx-item">
+                  <div class="tx-icon" style="background:var(--amber-light)">🍽</div>
+                  <div class="tx-info"><div class="tx-name">Le Petit Bistrot</div><div class="tx-meta">22 avr · <span class="tag tag-repas">Repas</span></div></div>
+                  <div class="tx-amount neg">−64 €</div>
+                </div>
+                <div class="tx-item">
+                  <div class="tx-icon" style="background:var(--blue-light)">⚙</div>
+                  <div class="tx-info"><div class="tx-name">Notion Pro · Abonnement</div><div class="tx-meta">20 avr · <span class="tag tag-logiciel">Logiciel</span></div></div>
+                  <div class="tx-amount neg">−16 €</div>
+                </div>
+                <div class="tx-item">
+                  <div class="tx-icon" style="background:var(--cream-3)">📦</div>
+                  <div class="tx-info"><div class="tx-name">Fournitures de bureau</div><div class="tx-meta">18 avr · <span class="tag tag-bureau">Bureau</span></div></div>
+                  <div class="tx-amount neg">−43 €</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: EMPTY STATE -->
+  <div>
+    <div class="screen-label">02 — Tableau de bord · État vide (première utilisation)</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a class="active">Tableau de bord</a>
+          <a>Dépenses</a>
+          <a>Catégories</a>
+          <a>Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">KC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Mes dépenses</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Abonnements</div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Paramètres</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content" style="display:flex;align-items:center;justify-content:center">
+          <div class="empty-state">
+            <div class="empty-illustration">✦</div>
+            <div class="empty-title">Bienvenue dans SpendTrack</div>
+            <div class="empty-body">Vos dépenses et analyses apparaîtront ici. Commencez par créer vos catégories, puis enregistrez votre première dépense.</div>
+            <div class="empty-steps">
+              <div class="empty-step">
+                <div class="empty-step-num">1</div>
+                <div>Créez vos catégories de dépenses</div>
+              </div>
+              <div class="divider-arrow">→</div>
+              <div class="empty-step">
+                <div class="empty-step-num">2</div>
+                <div>Définissez vos budgets mensuels</div>
+              </div>
+              <div class="divider-arrow">→</div>
+              <div class="empty-step">
+                <div class="empty-step-num">3</div>
+                <div>Enregistrez votre première dépense</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button class="btn-primary">+ Créer mes catégories</button>
+              <button class="btn-secondary">Importer des dépenses</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: NOUVELLE DÉPENSE -->
+  <div>
+    <div class="screen-label">03 — Saisie d'une nouvelle dépense</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a>Tableau de bord</a>
+          <a class="active">Dépenses</a>
+          <a>Catégories</a>
+          <a>Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">SC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Mes dépenses</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Abonnements</div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Paramètres</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Nouvelle dépense</div>
+              <div class="page-subtitle">Saisissez les informations de votre dépense</div>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-group">
+              <div class="form-label">Montant</div>
+              <input class="form-input large" type="text" value="187,00 €" style="font-family:var(--font-serif);font-size:26px;color:var(--rose)">
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <div class="form-label">Titre</div>
+                <input class="form-input" type="text" value="Air France — CDG/LYO">
+              </div>
+              <div class="form-group">
+                <div class="form-label">Date</div>
+                <input class="form-input" type="text" value="23 avril 2026">
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Catégorie</div>
+              <div class="cat-grid" style="margin-top:2px">
+                <div class="cat-chip"><span>✈</span> Transport</div>
+                <div class="cat-chip selected"><span>✈</span> Transport</div>
+                <div class="cat-chip"><span>🍽</span> Repas</div>
+                <div class="cat-chip"><span>⚙</span> Logiciels</div>
+                <div class="cat-chip"><span>📦</span> Bureau</div>
+                <div class="cat-chip"><span>+</span> Autre</div>
+              </div>
+            </div>
+            <div class="form-group full">
+              <div class="form-label">Note (optionnelle)</div>
+              <input class="form-input" type="text" value="Déplacement client Lyon — réunion de lancement">
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:24px">
+              <div class="toggle-wrap">
+                <div class="toggle off"></div>
+                <span class="toggle-label">Dépense récurrente</span>
+              </div>
+              <div class="toggle-wrap" style="margin-left:24px">
+                <div class="toggle off"></div>
+                <span class="toggle-label">Joindre un reçu</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button class="btn-primary">Enregistrer la dépense</button>
+              <button class="btn-secondary">Annuler</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: HISTORIQUE -->
+  <div>
+    <div class="screen-label">04 — Historique des dépenses</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a>Tableau de bord</a>
+          <a class="active">Dépenses</a>
+          <a>Catégories</a>
+          <a>Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">SC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Mes dépenses <span class="sidebar-badge">47</span></div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Abonnements</div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Paramètres</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Mes dépenses</div>
+              <div class="page-subtitle">47 transactions · Avril 2026</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-secondary">↓ Exporter</button>
+              <button class="btn-primary">+ Nouvelle dépense</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input class="filter-input" type="text" placeholder="Rechercher une dépense…">
+            <div class="filter-pill active">Avril 2026 ↓</div>
+            <div class="filter-pill">Toutes les catégories ↓</div>
+            <div class="filter-pill">Tous les montants ↓</div>
+            <div class="filter-pill">Sara Chakir ↓</div>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="padding-left:20px">Date</th>
+                  <th>Titre</th>
+                  <th>Catégorie</th>
+                  <th>Collaborateur</th>
+                  <th style="text-align:right;padding-right:20px">Montant</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">23 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Air France — CDG/LYO</td>
+                  <td><span class="tag tag-transport">Transport</span></td>
+                  <td style="color:var(--ink-3)">Sara C.</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−187,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">22 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Le Petit Bistrot</td>
+                  <td><span class="tag tag-repas">Repas</span></td>
+                  <td style="color:var(--ink-3)">Sara C.</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−64,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">21 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Figma Organisation</td>
+                  <td><span class="tag tag-logiciel">Logiciel</span></td>
+                  <td style="color:var(--ink-3)">Admin</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−45,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">20 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Notion Pro · Abonnement</td>
+                  <td><span class="tag tag-logiciel">Logiciel</span></td>
+                  <td style="color:var(--ink-3)">Admin</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−16,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">18 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Fournitures de bureau</td>
+                  <td><span class="tag tag-bureau">Bureau</span></td>
+                  <td style="color:var(--ink-3)">Sara C.</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−43,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">17 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">GitHub Teams</td>
+                  <td><span class="tag tag-logiciel">Logiciel</span></td>
+                  <td style="color:var(--ink-3)">Admin</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−32,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:20px;color:var(--ink-3)">15 avr</td>
+                  <td style="font-weight:500;color:var(--ink)">Repas équipe — Chez Marco</td>
+                  <td><span class="tag tag-repas">Repas</span></td>
+                  <td style="color:var(--ink-3)">Karim B.</td>
+                  <td style="text-align:right;font-weight:500;color:var(--rose);padding-right:20px">−128,00 €</td>
+                  <td><span style="color:var(--ink-3);cursor:pointer;font-size:16px">⋯</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+            <div style="font-size:12px;color:var(--ink-3)">Affichage 1–7 sur 47</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn-secondary" style="padding:6px 12px;font-size:12px">← Précédent</button>
+              <button class="btn-secondary" style="padding:6px 12px;font-size:12px">Suivant →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: CATEGORIES -->
+  <div>
+    <div class="screen-label">05 — Gestion des catégories</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a>Tableau de bord</a>
+          <a>Dépenses</a>
+          <a class="active">Catégories</a>
+          <a>Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">SC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Mes dépenses</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Abonnements</div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Catégories</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Catégories</div>
+              <div class="page-subtitle">5 catégories actives · Gérez vos budgets par catégorie</div>
+            </div>
+            <button class="btn-primary">+ Nouvelle catégorie</button>
+          </div>
+          <div class="cat-list">
+            <div class="cat-row">
+              <div class="cat-swatch" style="background:var(--blue-light)">✈</div>
+              <div class="cat-info">
+                <div class="cat-name">Transport</div>
+                <div class="cat-count">14 dépenses ce mois · Budget : 500 €/mois</div>
+              </div>
+              <div style="text-align:right;margin-right:16px">
+                <div style="font-size:12px;color:var(--rose);font-weight:500">657 € / 500 €</div>
+                <div style="font-size:11px;color:var(--rose);margin-top:2px">⚠ Dépassé +31%</div>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn">✏</button>
+                <button class="icon-btn">⋯</button>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-swatch" style="background:var(--amber-light)">🍽</div>
+              <div class="cat-info">
+                <div class="cat-name">Repas</div>
+                <div class="cat-count">18 dépenses ce mois · Budget : 800 €/mois</div>
+              </div>
+              <div style="text-align:right;margin-right:16px">
+                <div style="font-size:12px;color:var(--amber);font-weight:500">788 € / 800 €</div>
+                <div style="font-size:11px;color:var(--amber);margin-top:2px">⚡ 98% atteint</div>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn">✏</button>
+                <button class="icon-btn">⋯</button>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-swatch" style="background:var(--sage-light)">⚙</div>
+              <div class="cat-info">
+                <div class="cat-name">Logiciels & Abonnements</div>
+                <div class="cat-count">8 dépenses ce mois · Budget : 1 500 €/mois</div>
+              </div>
+              <div style="text-align:right;margin-right:16px">
+                <div style="font-size:12px;color:var(--sage);font-weight:500">1 248 € / 1 500 €</div>
+                <div style="font-size:11px;color:var(--sage);margin-top:2px">✓ Dans les limites</div>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn">✏</button>
+                <button class="icon-btn">⋯</button>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-swatch" style="background:var(--cream-3)">📦</div>
+              <div class="cat-info">
+                <div class="cat-name">Fournitures de bureau</div>
+                <div class="cat-count">5 dépenses ce mois · Budget : 600 €/mois</div>
+              </div>
+              <div style="text-align:right;margin-right:16px">
+                <div style="font-size:12px;color:var(--sage);font-weight:500">361 € / 600 €</div>
+                <div style="font-size:11px;color:var(--sage);margin-top:2px">✓ Dans les limites</div>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn">✏</button>
+                <button class="icon-btn">⋯</button>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-swatch" style="background:var(--rose-light)">✦</div>
+              <div class="cat-info">
+                <div class="cat-name">Divers</div>
+                <div class="cat-count">2 dépenses ce mois · Sans budget défini</div>
+              </div>
+              <div style="text-align:right;margin-right:16px">
+                <div style="font-size:12px;color:var(--ink-3);font-weight:500">230 €</div>
+                <div style="font-size:11px;color:var(--ink-4);margin-top:2px">Aucun plafond</div>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn">✏</button>
+                <button class="icon-btn">⋯</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: ABONNEMENTS -->
+  <div>
+    <div class="screen-label">06 — Abonnements & dépenses récurrentes</div>
+    <div class="screen">
+      <div class="topnav">
+        <div class="topnav-brand">SpendTrack</div>
+        <div class="topnav-nav">
+          <a>Tableau de bord</a>
+          <a>Dépenses</a>
+          <a>Catégories</a>
+          <a class="active">Abonnements</a>
+          <a>Exports</a>
+        </div>
+        <div class="topnav-right">
+          <div class="notif-btn">🔔</div>
+          <div class="avatar">SC</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="sidebar">
+          <div class="sidebar-section-title">Général</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Tableau de bord</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Mes dépenses</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Budgets</div>
+          <div class="sidebar-section-title">Équipe</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Vue équipe</div>
+          <div class="sidebar-item active"><span class="sidebar-icon">◻</span> Abonnements <span class="sidebar-badge">6</span></div>
+          <div class="sidebar-section-title">Compte</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Paramètres</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◻</span> Membres</div>
+        </div>
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Abonnements</div>
+              <div class="page-subtitle">6 actifs · 840 €/mois · 10 080 €/an</div>
+            </div>
+            <button class="btn-primary">+ Nouvel abonnement</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+            <div class="stat-card">
+              <div class="stat-label">Coût mensuel</div>
+              <div class="stat-value">840 €</div>
+              <div class="stat-change" style="color:var(--ink-3)">6 abonnements</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Coût annuel estimé</div>
+              <div class="stat-value">10 080 €</div>
+              <div class="stat-change down">↓ −5% vs 2025</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Prochain prélèvement</div>
+              <div class="stat-value">16 €</div>
+              <div class="stat-change" style="color:var(--ink-3)">dans 7 jours</div>
+            </div>
+          </div>
+          <div class="recur-card">
+            <div class="recur-icon" style="background:var(--sage-light)">⚙</div>
+            <div class="recur-info">
+              <div class="recur-name">Notion Pro</div>
+              <div class="recur-detail"><span class="status-dot" style="background:var(--sage)"></span>Actif · Prochain : 27 avr 2026 · Logiciel</div>
+            </div>
+            <div class="recur-amount">
+              <div class="recur-price">16 €</div>
+              <div class="recur-freq">/ mois</div>
+            </div>
+            <div class="cat-actions" style="margin-left:16px">
+              <button class="icon-btn">⏸</button>
+              <button class="icon-btn">⋯</button>
+            </div>
+          </div>
+          <div class="recur-card">
+            <div class="recur-icon" style="background:var(--blue-light)">⚙</div>
+            <div class="recur-info">
+              <div class="recur-name">GitHub Teams</div>
+              <div class="recur-detail"><span class="status-dot" style="background:var(--sage)"></span>Actif · Prochain : 1 mai 2026 · Logiciel</div>
+            </div>
+            <div class="recur-amount">
+              <div class="recur-price">32 €</div>
+              <div class="recur-freq">/ mois</div>
+            </div>
+            <div class="cat-actions" style="margin-left:16px">
+              <button class="icon-btn">⏸</button>
+              <button class="icon-btn">⋯</button>
+            </div>
+          </div>
+          <div class="recur-card">
+            <div class="recur-icon" style="background:var(--amber-light)">⚙</div>
+            <div class="recur-info">
+              <div class="recur-name">Figma Organisation</div>
+              <div class="recur-detail"><span class="status-dot" style="background:var(--sage)"></span>Actif · Prochain : 21 mai 2026 · Logiciel</div>
+            </div>
+            <div class="recur-amount">
+              <div class="recur-price">45 €</div>
+              <div class="recur-freq">/ mois</div>
+            </div>
+            <div class="cat-actions" style="margin-left:16px">
+              <button class="icon-btn">⏸</button>
+              <button class="icon-btn">⋯</button>
+            </div>
+          </div>
+          <div class="recur-card">
+            <div class="recur-icon" style="background:var(--cream-3)">☁</div>
+            <div class="recur-info">
+              <div class="recur-name">Google Workspace</div>
+              <div class="recur-detail"><span class="status-dot" style="background:var(--sage)"></span>Actif · Prochain : 1 mai 2026 · Logiciel</div>
+            </div>
+            <div class="recur-amount">
+              <div class="recur-price">180 €</div>
+              <div class="recur-freq">/ mois</div>
+            </div>
+            <div class="cat-actions" style="margin-left:16px">
+              <button class="icon-btn">⏸</button>
+              <button class="icon-btn">⋯</button>
+            </div>
+          </div>
+          <div class="recur-card" style="opacity:0.55">
+            <div class="recur-icon" style="background:var(--cream-3)">⚙</div>
+            <div class="recur-info">
+              <div class="recur-name">Slack Pro</div>
+              <div class="recur-detail"><span class="status-dot" style="background:var(--ink-4)"></span>Suspendu · Logiciel</div>
+            </div>
+            <div class="recur-amount">
+              <div class="recur-price" style="color:var(--ink-3)">87 €</div>
+              <div class="recur-freq">/ mois</div>
+            </div>
+            <div class="cat-actions" style="margin-left:16px">
+              <button class="icon-btn">▶</button>
+              <button class="icon-btn">⋯</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

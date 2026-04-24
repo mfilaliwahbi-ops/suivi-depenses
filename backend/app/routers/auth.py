@@ -19,6 +19,11 @@ COOKIE_SECURE = False  # Set True behind HTTPS in production
 
 @router.get("/login")
 async def login(request: Request):
+    if not settings.google_client_id or not settings.google_client_secret:
+        raise HTTPException(
+            status_code=503,
+            detail="Google OAuth non configuré. Définissez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET dans le fichier .env.",
+        )
     code_verifier = secrets.token_urlsafe(64)
     code_challenge = (
         base64.urlsafe_b64encode(hashlib.sha256(code_verifier.encode()).digest())
